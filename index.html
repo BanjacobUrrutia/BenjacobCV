@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Interactivo | Abrahan Cruz Urrutia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Calm Harmony (Background: #FDFBF8, Text: #3D405B, Secondary: #F4F3EE, Accent: #E07A5F) -->
+    <!-- Application Structure Plan: A single-page, multi-section interactive CV. Structure includes a Hero header, sticky navigation, and thematic sections for Profile, Skills (with an interactive radar chart), Experience (timeline), Education, Equipment, and now a Portfolio section. This structure is chosen to provide a modern, engaging, and easy-to-navigate alternative to a traditional paper CV, allowing recruiters to quickly jump to relevant information while showcasing a strong design sense. -->
+    <!-- Visualization & Content Choices: Skills -> Goal: Organize/Compare -> Viz: Radar Chart -> Interaction: Hover tooltips -> Justification: Visually represents the blend of creative, technical, and analytical skills more effectively than a list. Library: Chart.js (Canvas). Experience -> Goal: Show chronology -> Viz: Vertical Timeline -> Interaction: Scroll-based reveal -> Justification: Intuitive way to present career progression. Method: HTML/Tailwind. Education/Equipment/Portfolio -> Goal: Inform/Promote -> Viz: Icon-enhanced cards/Button link -> Interaction: Click-through to portfolio -> Justification: Clean, scannable presentation with a clear call-to-action for the portfolio. Method: HTML/Tailwind + Unicode. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF8;
+            color: #3D405B;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .nav-link.active {
+            color: #E07A5F;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-white/80 backdrop-blur-lg sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-3">
+            <div class="flex justify-between items-center">
+                <div class="text-xl font-bold text-[#3D405B]">Abrahan Cruz Urrutia</div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#perfil" class="nav-link text-gray-600 hover:text-[#E07A5F] transition-colors duration-300">Perfil</a>
+                    <a href="#habilidades" class="nav-link text-gray-600 hover:text-[#E07A5F] transition-colors duration-300">Habilidades</a>
+                    <a href="#experiencia" class="nav-link text-gray-600 hover:text-[#E07A5F] transition-colors duration-300">Experiencia</a>
+                    <a href="#educacion" class="nav-link text-gray-600 hover:text-[#E07A5F] transition-colors duration-300">Educación</a>
+                    <a href="#equipo" class="nav-link text-gray-600 hover:text-[#E07A5F] transition-colors duration-300">Equipo</a>
+                    <a href="#portafolio" class="nav-link text-gray-600 hover:text-[#E07A5F] transition-colors duration-300">Portafolio</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="perfil" class="container mx-auto px-6 py-16 md:py-24 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold text-[#3D405B] leading-tight">Productor Audiovisual &<br>Especialista en Datos e IA</h1>
+            <p class="mt-6 max-w-3xl mx-auto text-lg text-gray-700">
+                Profesional creativo con más de 15 años de experiencia liderando producciones audiovisuales de alto impacto, desde la conceptualización hasta la postproducción. Mi sólida base en comunicación y finanzas se complementa con una maestría en Ciencia de Datos e IA, permitiéndome fusionar la narrativa visual con estrategias analíticas para optimizar el alcance y la efectividad de cada proyecto.
+            </p>
+        </section>
+
+        <section id="habilidades" class="bg-[#F4F3EE] py-16 md:py-24">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center mb-4 text-[#3D405B]">Habilidades Clave</h2>
+                 <p class="text-center max-w-2xl mx-auto text-gray-600 mb-12">
+                    Esta sección ofrece un panorama de mis competencias. El gráfico interactivo resume mis áreas de fortaleza, desde la producción en campo hasta el análisis de datos, mientras que las listas detallan las herramientas y técnicas específicas que domino para llevar cada visión a la realidad.
+                </p>
+                <div class="chart-container mb-16">
+                    <canvas id="skillsChart"></canvas>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                    <div class="bg-white p-6 rounded-lg shadow-sm">
+                        <h3 class="text-xl font-bold mb-3 text-[#E07A5F]">Producción y Filmación</h3>
+                        <ul class="space-y-2 text-gray-700 list-disc list-inside">
+                            <li>Filmación y Operación de Cámaras</li>
+                            <li>Iluminación experta para cine y foto</li>
+                            <li>Foto Fija y Edición Fotográfica</li>
+                            <li>Vuelo de Dron (DJI Air 3)</li>
+                            <li>Sonido Directo</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm">
+                        <h3 class="text-xl font-bold mb-3 text-[#E07A5F]">Post-Producción</h3>
+                        <ul class="space-y-2 text-gray-700 list-disc list-inside">
+                            <li>Edición de Video (Premiere, DaVinci)</li>
+                            <li>Corrección de Color (DaVinci Resolve)</li>
+                            <li>Motion Graphics (After Effects)</li>
+                            <li>Sonorización y Diseño de Audio (Audition)</li>
+                            <li>Diseño Gráfico (Photoshop, Illustrator)</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm">
+                        <h3 class="text-xl font-bold mb-3 text-[#E07A5F]">Estrategia y Tecnología</h3>
+                        <ul class="space-y-2 text-gray-700 list-disc list-inside">
+                            <li>Marketing y Estrategia de Campañas</li>
+                            <li>Análisis de Datos e IA</li>
+                            <li>Gestión de Proyectos y trato con agencias</li>
+                            <li>Guionismo y Desarrollo de Proyectos</li>
+                            <li>Optimización de flujos con herramientas AI</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="experiencia" class="py-16 md:py-24">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center mb-12 text-[#3D405B]">Experiencia Profesional</h2>
+                <p class="text-center max-w-2xl mx-auto text-gray-600 mb-16">
+                    Mi trayectoria profesional se ha desarrollado en dos frentes paralelos: liderando proyectos a nivel nacional para una institución de prestigio y colaborando de forma independiente con diversas agencias y productoras. Esta línea de tiempo destaca los roles y responsabilidades clave que he asumido, demostrando versatilidad y un profundo conocimiento del ciclo de vida de la producción.
+                </p>
+                <div class="relative max-w-3xl mx-auto">
+                    <div class="absolute left-1/2 w-0.5 h-full bg-gray-300 -translate-x-1/2"></div>
+                    <div class="relative mb-12">
+                        <div class="absolute left-1/2 w-4 h-4 bg-[#E07A5F] rounded-full -translate-x-1/2 mt-1.5 ring-8 ring-white"></div>
+                        <div class="md:ml-[55%] bg-[#F4F3EE] p-6 rounded-lg shadow-sm">
+                            <h3 class="text-xl font-bold text-[#3D405B]">Encargado de Producciones Nacionales</h3>
+                            <p class="text-sm font-semibold text-gray-600 mb-2">Tecnológico de Monterrey | 8 años</p>
+                            <p class="text-gray-700">Responsable de la producción de campañas de marketing a nivel nacional, incluyendo spots para cine. Mi rol abarcaba desde la interpretación del brief y el trato con agencias, hasta la supervisión de la producción y post-producción, asegurando la calidad y el cumplimiento de los objetivos estratégicos.</p>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <div class="absolute left-1/2 w-4 h-4 bg-[#E07A5F] rounded-full -translate-x-1/2 mt-1.5 ring-8 ring-white"></div>
+                        <div class="md:mr-[55%] bg-[#F4F3EE] p-6 rounded-lg shadow-sm md:text-right">
+                            <h3 class="text-xl font-bold text-[#3D405B]">Productor y Realizador Freelance</h3>
+                            <p class="text-sm font-semibold text-gray-600 mb-2">Agencias y Casas Productoras | +15 años</p>
+                            <p class="text-gray-700">He colaborado con una amplia gama de clientes, defendiendo proyectos en múltiples roles: director, guionista, fotógrafo, videógrafo, editor y post-productor. Esta experiencia me ha dado una visión integral y una gran capacidad de adaptación a diferentes equipos y desafíos creativos.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="educacion" class="bg-[#F4F3EE] py-16 md:py-24">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center mb-12 text-[#3D405B]">Formación Académica</h2>
+                 <p class="text-center max-w-2xl mx-auto text-gray-600 mb-12">
+                    Mi educación formal refleja mi pasión por la intersección entre la comunicación, la estrategia y la tecnología. Cada grado ha aportado una capa fundamental a mi perfil, desde la narrativa audiovisual hasta el análisis financiero y la inteligencia artificial, creando una base de conocimientos multidisciplinaria.
+                </p>
+                <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                    <div class="bg-white p-6 rounded-lg shadow-sm text-center">
+                        <div class="text-4xl mb-3 text-[#E07A5F]">🎓</div>
+                        <h3 class="text-lg font-bold">Maestría en Ingeniería de Ciencia de Datos e IA</h3>
+                        <p class="text-gray-600">UVM</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm text-center">
+                        <div class="text-4xl mb-3 text-[#E07A5F]">🎓</div>
+                        <h3 class="text-lg font-bold">Lic. en Lenguaje y Producción Audiovisual</h3>
+                        <p class="text-gray-600">UANL, 2016</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm text-center">
+                        <div class="text-4xl mb-3 text-[#E07A5F]">🎓</div>
+                        <h3 class="text-lg font-bold">Lic. en Economía y Finanzas</h3>
+                        <p class="text-gray-600">UVM</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="equipo" class="py-16 md:py-24">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center mb-12 text-[#3D405B]">Equipo Disponible</h2>
+                <p class="text-center max-w-2xl mx-auto text-gray-600 mb-12">
+                    Cuento con equipo propio de gama profesional para garantizar la más alta calidad técnica en cada producción. Esta selección de herramientas me permite tener control total sobre el resultado final y ofrecer flexibilidad y eficiencia en cualquier tipo de proyecto, desde fotografía de estudio hasta producciones cinematográficas.
+                </p>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 max-w-6xl mx-auto text-center">
+                    <div class="bg-white p-6 rounded-lg shadow-sm">
+                        <div class="text-4xl mb-3">🎥</div>
+                        <h3 class="font-bold">Cámaras</h3>
+                        <p class="text-sm text-gray-600">3x Sony a7 IV<br>1x Sony FX30</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm">
+                        <div class="text-4xl mb-3">🚁</div>
+                        <h3 class="font-bold">Drone</h3>
+                        <p class="text-sm text-gray-600">DJI Air 3</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm">
+                        <div class="text-4xl mb-3">렌</div>
+                        <h3 class="font-bold">Óptica</h3>
+                        <p class="text-sm text-gray-600">Sony G Master</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm">
+                        <div class="text-4xl mb-3">💻</div>
+                        <h3 class="font-bold">Post-Producción</h3>
+                        <p class="text-sm text-gray-600">Mac Pro M2 Ultra</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm">
+                        <div class="text-4xl mb-3">💡</div>
+                        <h3 class="font-bold">Iluminación</h3>
+                        <p class="text-sm text-gray-600">Flashes de Estudio</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="portafolio" class="bg-[#F4F3EE] py-16 md:py-24">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl font-bold mb-4 text-[#3D405B]">Portafolio de Trabajo</h2>
+                <p class="max-w-2xl mx-auto text-gray-600 mb-8">
+                    Explora una selección de mis proyectos más recientes para ver mi trabajo en acción. Mi portafolio muestra la calidad técnica y la visión creativa que aplico en cada producción.
+                </p>
+                <a href="https://benjacobcurrutia.myportfolio.com/" target="_blank" rel="noopener noreferrer" class="inline-block px-8 py-3 bg-[#E07A5F] text-white font-bold rounded-full shadow-lg hover:bg-[#c96d55] transition-colors duration-300">
+                    Ver Portafolio ↗
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-[#3D405B] text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p>Gracias por visitar mi perfil interactivo.</p>
+            <p class="text-sm mt-2">Diseñado para mostrar una visión completa de mis capacidades.</p>
+        </div>
+    </footer>
+
+    <script>
+        const ctx = document.getElementById('skillsChart');
+        new Chart(ctx, {
+            type: 'radar',
+            data: {
+                labels: ['Producción', 'Post-Producción', 'Dirección y Guion', 'Marketing', 'Tecnología y IA', 'Fotografía'],
+                datasets: [{
+                    label: 'Nivel de Competencia',
+                    data: [9, 9, 8, 8, 9, 10],
+                    fill: true,
+                    backgroundColor: 'rgba(224, 122, 95, 0.2)',
+                    borderColor: 'rgb(224, 122, 95)',
+                    pointBackgroundColor: 'rgb(224, 122, 95)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgb(224, 122, 95)'
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: {
+                            color: 'rgba(61, 64, 91, 0.2)'
+                        },
+                        grid: {
+                            color: 'rgba(61, 64, 91, 0.2)'
+                        },
+                        pointLabels: {
+                            font: {
+                                size: 14,
+                                family: 'Inter, sans-serif'
+                            },
+                            color: '#3D405B'
+                        },
+                        ticks: {
+                            backdropColor: 'transparent',
+                            stepSize: 2,
+                            color: 'rgba(61, 64, 91, 0.7)',
+                             font: {
+                                size: 10
+                            }
+                        },
+                        suggestedMin: 0,
+                        suggestedMax: 10
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.dataset.label + ': ' + context.formattedValue;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 60) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
